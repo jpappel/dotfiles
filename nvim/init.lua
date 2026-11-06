@@ -31,6 +31,7 @@ require("lazy").setup('plugins', {
 })
 require('keymap')
 require('lsp')
+require('custom_filetypes')
 
 -- General Config
 vim.opt.number = true
