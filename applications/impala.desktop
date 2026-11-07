@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Impala
+Type=Application
+GenericName=WiFi Manager
+Comment=TUI For managing wifi
+Exec=impala
+Terminal=true
+Categories=System;Settings;Utility
+StartupNotify=false

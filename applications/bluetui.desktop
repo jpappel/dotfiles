@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=BlueTUI
+Type=Application
+GenericName=Bluetooth Manager
+Comment=TUI For managing bluetooth
+Exec=bluetui
+Terminal=true
+Categories=System;Settings;Utility
+StartupNotify=false

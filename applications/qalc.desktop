@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Qalculate
+Type=Application
+GenericName=Calculator
+Comment=Powerful and easy command line calculator
+Exec=qalc
+Terminal=true
+Categories=System;Settings;Utility
+StartupNotify=false
