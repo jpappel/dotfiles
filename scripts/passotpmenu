@@ -8,6 +8,8 @@ if [[ $1 == "--type" ]]; then
 	shift
 fi
 
+DMENU_FONT="FiraMono Nerd Font Mono:style=Regular:size=16"
+
 if [[ -n $WAYLAND_DISPLAY ]]; then
 	dmenu=dmenu-wl
 	xdotool="ydotool type --file -"
@@ -24,7 +26,7 @@ password_files=( "$prefix"/**/*.gpg )
 password_files=( "${password_files[@]#"$prefix"/}" )
 password_files=( "${password_files[@]%.gpg}" )
 
-password=$(printf '%s\n' "${password_files[@]}" | "$dmenu" "$@")
+password=$(printf '%s\n' "${password_files[@]}" | "$dmenu" -fn "$DMENU_FONT" "$@")
 
 [[ -n $password ]] || exit
 
