@@ -36,6 +36,7 @@ syn keyword xppEqTypeKeywords aux volt[erra] solv[e] skipwhite nextgroup=xppEqua
 " Some keywords are followed by key-val pairs (e.g. pair)
 syn keyword xppKeyValTypeKeywords init par[am] params ! options numbers skipwhite nextgroup=xppKeyValMatch
 syn match xppKeyValTypeKeywords /^\s*\zs\<p\>\ze\s/ nextgroup=xppKeyValMatch skipwhite
+syn match xppKeyValTypeKeywords /^\s*\zs\<i\>\ze\s/ nextgroup=xppKeyValMatch skipwhite
 " Some other keywords require special treatment.
 syn keyword xppKeywords global special table wiener number done markov
                       \ if then else export bdry
