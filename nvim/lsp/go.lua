@@ -4,5 +4,5 @@ return {
         "go.mod",
         ".git",
     },
-    filetypes = { "go", "gomod", "gowork", "gotmpl" }
+    filetypes = { "go", "gomod" }
 }

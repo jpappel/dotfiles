@@ -46,7 +46,15 @@ vim.keymap.set('v', "K", function()
     shared.vert_shift_selection(-1)
 end, { noremap = true, desc = "shift visual selection up" })
 
-vim.keymap.set('n', "<Leader>k", "<cmd>make<cr>")
+vim.keymap.set('n', "<Leader>k", function()
+    if vim.o.makeprg == "make" then
+        local numcpus = #vim.uv.cpu_info()
+        vim.cmd("make" .. " -j" .. tostring(numcpus) .. " --output-sync")
+    else
+        vim.cmd("make")
+    end
+end, { noremap = true, desc = "call makeprg, set some defaults if makeprg=make" })
+vim.keymap.set('n', "<Leader>K", "<cmd>make!<cr>")
 
 vim.keymap.set('t', "<ESC><ESC>", "<c-\\><c-n>")
 
