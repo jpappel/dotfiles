@@ -1,3 +1,6 @@
+# add user defined completions
+fpath=($HOME/.local/share/zsh/completions $fpath)
+
 # The following lines were added by compinstall
 
 zstyle ':completion:*' completer _complete _expand_alias _ignored _approximate
