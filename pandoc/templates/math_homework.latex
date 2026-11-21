@@ -389,6 +389,8 @@ $if(math)$
     $if(math.sets)$
     \renewcommand{\emptyset}{\varnothing}
     \newcommand{\powerset}[1]{\mathcal{P}\left(#1\right)}
+    \newcommand{\indicator}{\mathbb{1}}
+    \newcommand{\Rbar}{\overline{\mathbb{R}}}
     $endif$ %math.sets
     $if(math.topology)$
 \newcommand{\closure}[1]{\overline{#1}}
