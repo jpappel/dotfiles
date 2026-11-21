@@ -24,6 +24,10 @@ unsetopt beep
 bindkey -v
 # End of lines configured by zsh-newuser-install
 
+# glob options
+setopt glob_dots
+setopt glob_star_short
+
 # Plugins
 source ~/.config/zsh/zshvimodes
 source ~/.config/zsh/zshfzf
@@ -35,7 +39,11 @@ RPROMPT='%B${vim_mode}%b%(?..[%?])'
 
 # setopt completealiases
 
-[ -f "$HOME/.profile" ] && . "$HOME/.profile"
-[ -f "$HOME/.config/zsh/zshenv" ] && . "$HOME/.config/zsh/zshenv"
-[ -f "$HOME/.config/zsh/zshalias" ] && . "$HOME/.config/zsh/zshalias"
+# copy defaults if missing
+if [[ ! -f "$HOME/.config/zsh/zshalias" ]]; then
+    cp "$HOME/.config/zsh/default_zshalias" "$HOME/.config/zsh/zshalias"
+fi
+
+. "$HOME/.config/zsh/zshalias"
+
 [ -f "$HOME/.config/zsh/zshcomp" ] && . "$HOME/.config/zsh/zshcomp"

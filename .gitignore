@@ -3,5 +3,6 @@
 *lazy-lock.json
 zsh/zshalias
 zsh/zshenv
+zsh/.*
 nvim/spell/*
 git/config
