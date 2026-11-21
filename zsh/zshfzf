@@ -11,9 +11,27 @@ fzf_smart_file_widget() {
         BUFFER=${BUFFER%$current_word}
     fi
 
-    selected=$(fd | fzf --multi --query="$current_word" --scheme=path\
-        --preview 'preview {} $FZF_PREVIEW_LINES' --preview-label='File Preview' |\
-        sed 's/^\(.*\)$/"\1"/' | tr '\n' ' ')
+    if [[ $current_word == ~* ]]; then
+        search_root=${~current_word}
+        current_word=""
+    elif [[ -n $current_word ]]; then
+        search_root=${~current_word:h}
+        [[ $search_root == $current_word ]] && search_root="."
+        current_word=${current_word:t}
+    fi
+
+    [[ -d "$search_root" ]] || search_root="."
+
+    selected=$(
+        fd . "$search_root" |
+        fzf --multi \
+        --query="$current_word" \
+        --scheme=path \
+        --preview 'preview {} $FZF_PREVIEW_LINES' \
+        --preview-label='File Preview' |
+        sed 's|^$HOME|~|;s/^\(.*\)$/"\1"/' |
+        tr '\n' ' '
+    )
 
     if [[ -n $selected ]]; then
         BUFFER="$BUFFER$selected"
