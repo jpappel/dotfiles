@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Jellyfin Mpv Shim
+Type=Application
+GenericName=Jellyfin Client
+Comment=MPV based Jellyfin Client
+Exec=jellyfin-mpv-shim
+Categories=Video;Music
+StartupNotify=false
