@@ -1,0 +1,25 @@
+#!/bin/sh
+screenshotdir="$HOME/pic/screenshots"
+filename=$(date "+%Y-%0m-%0d--%T")
+
+[ ! -d "$screenshotdir" ] && mkdir -p "$screenshotdir"
+[ "$1" = "menu" ] && mode=$(printf "all\nwindow/selection\ndisplay" | dmenu -i -p "Screenshot type")
+[ "$1" != "menu" ] && mode=all
+
+case $mode in
+    window/selection|w|s)
+        scrot -q 98 -s "$filename.png" -e 'mv $f ~/pic/screenshots'
+        ;;
+    display|d)
+        notify-send "Not done yet, exitting"
+        exit 2
+        ;;
+    all|a)
+        scrot -q 98 "$filename.png" -e 'mv $f ~/pic/screenshots'
+        ;;
+    *)
+        notify-send -u low "Invalid Screenshot mode, defaulting to all"
+        scrot -q 98 "$filename.png" -e 'mv $f ~/pic/screenshots'
+        ;;
+esac
+notify-send -u low -t 2500 "Screenshot Captured" "$filename.png"
