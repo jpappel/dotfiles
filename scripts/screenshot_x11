@@ -1,25 +1,41 @@
 #!/bin/sh
-screenshotdir="$HOME/pic/screenshots"
-filename=$(date "+%Y-%0m-%0d--%T")
+# X11 screenshot tool
 
-[ ! -d "$screenshotdir" ] && mkdir -p "$screenshotdir"
-[ "$1" = "menu" ] && mode=$(printf "all\nwindow/selection\ndisplay" | dmenu -i -p "Screenshot type")
-[ "$1" != "menu" ] && mode=all
+MISSING_CMD=""
+for cmd in notify-send scrot; do
+    if ! command -v $cmd >/dev/null 2>&1; then
+        MISSING_CMD="$cmd $MISSING_CMD"
+    fi
+done
+if [ -n "$MISSING_CMD" ]; then
+    echo "Missing dependencies: $MISSING_CMD" >&2
+    exit 2
+fi
 
-case $mode in
+SCREENSHOT_DIR="${XDG_PICTURES_DIR:-$HOME/pic}/screenshots"
+FILENAME=$(date "+%Y-%0m-%0d--%T")
+
+[ ! -d "$SCREENSHOT_DIR" ] && mkdir -p "$SCREENSHOT_DIR"
+if ["$1" = "menu" ]; then
+    SCREENSHOT_MODE=$(printf "all\nwindow/selection\ndisplay" | dmenu -i -p "Screenshot type")
+else
+    SCREENSHOT_MODE=all
+fi
+
+case $SCREENSHOT_MODE in
     window/selection|w|s)
-        scrot -q 98 -s "$filename.png" -e 'mv $f ~/pic/screenshots'
+        scrot -q 98 -s "$FILENAME.png" -e 'mv $f ~/pic/screenshots'
         ;;
     display|d)
         notify-send "Not done yet, exitting"
         exit 2
         ;;
     all|a)
-        scrot -q 98 "$filename.png" -e 'mv $f ~/pic/screenshots'
+        scrot -q 98 "$FILENAME.png" -e 'mv $f ~/pic/screenshots'
         ;;
     *)
         notify-send -u low "Invalid Screenshot mode, defaulting to all"
-        scrot -q 98 "$filename.png" -e 'mv $f ~/pic/screenshots'
+        scrot -q 98 "$FILENAME.png" -e 'mv $f ~/pic/screenshots'
         ;;
 esac
-notify-send -u low -t 2500 "Screenshot Captured" "$filename.png"
+notify-send -u low -t 2500 "Screenshot Captured" "$FILENAME.png"

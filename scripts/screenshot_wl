@@ -1,0 +1,85 @@
+#!/bin/sh
+# Wayland screenshot tool
+MODES="all display window selection"
+
+# check for dependencies
+# mmsg is for getting active display/window from MangoWM
+MISSING_CMD=""
+for cmd in notify-send grim slurp jq mmsg; do
+    if ! command -v $cmd >/dev/null 2>&1; then
+        MISSING_CMD="$cmd $MISSING_CMD"
+    fi
+done
+if [ -n "$MISSING_CMD" ]; then
+    echo "Missing dependencies: $MISSING_CMD" >&2
+    exit 2
+fi
+
+# print messages correctly
+PRINT_PRG="echo"
+if [ "$1" = "--interactive" ]; then
+    PRINT_PRG="notify-send"
+    echo here
+    shift
+fi
+
+SCREENSHOT_DIR="${XDG_PICTURES_DIR:-$HOME/pic}/screenshots"
+FILETIME=$(date "+%Y-%0m-%0d--%T")
+FILENAME="$FILETIME.png"
+FILEPATH="$SCREENSHOT_DIR/$FILENAME"
+
+[ ! -d "$SCREENSHOT_DIR" ] && mkdir -p "$SCREENSHOT_DIR"
+if [ -z "$1" ]; then
+    SCREENSHOT_MODE=all
+elif [ "$1" = "menu" ]; then
+    SCREENSHOT_MODE=$(echo "$MODES" | rofi -sep ' ' -dmenu -p "Screenshot Mode")
+    [ -z "$SCREENSHOT_MODE" ] && exit
+else
+    SCREENSHOT_MODE=$1
+fi
+
+case $SCREENSHOT_MODE in
+    all)
+        grim "$FILEPATH"
+        ;;
+    display)
+        if MONITOR_NAME="$(mmsg get focusing-client | jq -er '.monitor // error("Monitor field missing")' )"; then
+            if MONITOR_SELECTION="$(mmsg get monitor "$MONITOR_NAME" | \
+                jq -er 'if .x == null or .y == null or .width == null or .height == null
+                then error("Monitor geometry fields missing")
+                else "\(.x),\(.y) \(.width)x\(.height)"
+                end')"; then
+                grim -g "$MONITOR_SELECTION" "$FILEPATH"
+            else
+                $PRINT_PRG "Failed to get active display: $MONITOR_SELECTION"
+                exit 2
+            fi
+        else
+            $PRINT_PRG "Failed to get active window in order to find active display: $MONITOR_NAME"
+            exit 2
+        fi
+        ;;
+    window)
+        if FOREIGN_ID=$(mmsg get focusing-client | jq -er '.foreign_toplevel_id'); then
+            grim -T $FOREIGN_ID "$FILEPATH"
+        else
+            $PRINT_PRG "Unable to get active window"
+            exit 2
+        fi
+        ;;
+    selection)
+        if SELECTION=$(slurp) 2>/dev/null; then
+            grim -g "$SELECTION" "$FILEPATH"
+        else
+            $PRINT_PRG "Selection Canceled"
+            exit 1
+        fi
+        ;;
+    *)
+        $PRINT_PRG "Invalid screenshot mode"
+        $PRINT_PRG "Valid modes:" "$MODES"
+        exit 1
+        ;;
+esac
+$PRINT_PRG "Screenshot Captured" "$FILENAME"
+# notify-send -u low -t 2500 "Screenshot Captured" "$FILETIME.png"
