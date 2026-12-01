@@ -54,7 +54,9 @@
     },
 
     "bluetooth": {
-        "format": " [{status}]",
+        "format": " {status}",
+        "format-disabled": "",
+        "format-connected-battery": " {device_alias} {device_battery_percentage}%",
         "on-click": "setsid wezterm start -- bluetui"
     },
 
