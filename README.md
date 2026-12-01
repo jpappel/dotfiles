@@ -2,11 +2,9 @@
 
 My personal configuration of various programs
 
-* neovim/vim
-* tmux
-* zsh
+Symlinking to the correct directory is recommended
 
-## st 
+## st
 
 To install the terminfo for st run the following
 

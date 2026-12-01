@@ -27,6 +27,8 @@ unsetopt beep
 bindkey -v
 # End of lines configured by zsh-newuser-install
 
+source ~/.profile
+
 # glob options
 setopt glob_dots
 setopt glob_star_short

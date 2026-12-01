@@ -60,7 +60,17 @@
 
     "battery": {
         "format": "{capacity}% {icon} ",
-        "format-icons": ["", "", "", "", ""]
+        "format-icons": {
+            "default": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+            "charging": ["󰢟", "󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"]
+        },
+        "events": {
+            "on-discharging-critical": "notify-send -u critical 'Very Low Battery'",
+            "on-discharging-warning": "notify-send -u normal 'Low Battery'",
+            "on-charging-100": "notify-send -u normal 'Battery Full!'",
+            "on-discharging": "notify-send -u normal 'Power Switch' Discharging",
+            "on-charging": "notify-send -u normal 'Power Switch' Charging'"
+        }
     },
 
     "clock": {
