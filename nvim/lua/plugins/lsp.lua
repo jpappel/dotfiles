@@ -24,7 +24,7 @@ local lspconfig = {
                     return
                 end
                 if client.name == 'ruff' then
-                    -- Disable hover in favor of BasedPyright
+                    -- Disable hover in favor of ty
                     client.server_capabilities.hoverProvider = false
                 end
             end,
@@ -94,37 +94,9 @@ local mason_lspconfig = {
     },
     opts = {
         ensure_installed = {
-            "basedpyright",
             "cssls",
             "html",
-            "ruff",
             "ts_ls"
-
-        },
-        handlers = {
-            -- TODO: change config to vim.lsp.config
-            function(server_name)
-                require('lspconfig')[server_name].setup({})
-            end,
-            ["basedpyright"] = function()
-                require('lspconfig').basedpyright.setup({
-                    settings = {
-                        basedpyright = {
-                            -- defer to ruff for import oranization
-                            disableOrganizeImports = true,
-                            analysis = {
-                                typeCheckingMode = "standard"
-                            }
-                        },
-                        python = {
-                            analysis = {
-                                -- Ignore all files for analysis to exclusively use Ruff for linting
-                                ignore = { '*' },
-                            },
-                        },
-                    },
-                })
-            end
         },
     }
 }
