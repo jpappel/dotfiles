@@ -41,6 +41,8 @@ case $filetype in
             unzip -l "$path"
         elif [[ $mimetype == "application/x-tar" ]] ; then
             tar -t -f "$path"
+        elif [[ $mimetype == "application/vnd.rar" ]] ; then
+            7z l "$path"
         elif [[ $mimetype == "application/x-7z-compressed" ]] ; then
             7z l "$path"
         else
