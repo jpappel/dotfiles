@@ -14,8 +14,7 @@
  * */
 
 * {
-    
-    background-color: unset;
+    background-color: #091919;
     color: #cfc797;
 }
 
@@ -25,6 +24,10 @@
 
 #workspaces {
     background-color: #091919;
+}
+
+#workspaces button>* {
+    background-color: unset;
 }
 
 /* doesn't stay background cover when hovering */

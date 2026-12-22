@@ -4,15 +4,24 @@
     "expand-center": true,
 
     "modules-left": [
-        "ext/workspaces" // TODO: change to mango
+        "mango/workspaces"
     ],
 
     "ext/workspaces": {
         "on-click": "activate"
     },
+    "mango/workspaces": {
+        "on-click": "activate",
+        "hide-empty": true
+    },
 
     "modules-center": [
+        "mango/window"
     ],
+
+    "mango/window": {
+        "expand": true
+    },
 
     "modules-right": [
         "tray",
