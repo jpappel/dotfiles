@@ -45,6 +45,30 @@
     background-color: #732d35;
 }
 
+#layout {
+    padding: 0 1em;
+}
+
+#keymode {
+    padding: 0 0.5em;
+}
+
+#keymode:hover {
+    background-color: #438566;
+}
+
+menu {
+    background-color: #438566;
+}
+
+menuitem > * {
+    background-color: unset;
+}
+
+menuitem:hover {
+    background-color: #438566;
+}
+
 #tray {
     background-color: red;
 }

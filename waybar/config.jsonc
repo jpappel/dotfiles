@@ -4,15 +4,25 @@
     "expand-center": true,
 
     "modules-left": [
-        "mango/workspaces"
+        "mango/workspaces",
+        "mango/layout",
+        "mango/keymode"
     ],
 
-    "ext/workspaces": {
-        "on-click": "activate"
-    },
     "mango/workspaces": {
         "on-click": "activate",
         "hide-empty": true
+    },
+    "mango/layout": {
+        "format": "[{symbol}]"
+    },
+    "mango/keymode": {
+        "menu": "on-click",
+        "menu-file": "~/.config/waybar/keymode_menu.xml",
+        "menu-actions": {
+            "default": "mmsg dispatch setkeymode,default",
+            "disabled": "mmsg dispatch setkeymode,disabled"
+        }
     },
 
     "modules-center": [
@@ -27,6 +37,7 @@
         "tray",
         "mpris",
         "wireplumber",
+        //"backlight",
         "network",
         "bluetooth",
         "battery",
@@ -45,6 +56,12 @@
         "format-muted": "[muted] ",
         "format-icons": ["", "", ""],
         "on-click": "setsid wezterm start -- wiremix"
+    },
+
+    "backlight": {
+        "device": "intel_backlight",
+        "format": "{percent}% {icon}",
+        "format-icons": ["", ""]
     },
 
     "network": {
